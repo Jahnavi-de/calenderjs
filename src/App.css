@@ -1,0 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Manrope:wght@400;500;700&display=swap');
+
+.calendar-page {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-glow {
+  position: absolute;
+  inset: -20% auto auto -10%;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(236, 194, 91, 0.42), rgba(236, 194, 91, 0));
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.wall-calendar {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 1.25rem;
+  position: relative;
+  z-index: 1;
+  animation: rise-in 0.6s ease-out;
+}
+
+.calendar-panel,
+.notes-panel {
+  border-radius: 1.15rem;
+}
+
+.calendar-panel {
+  background: linear-gradient(150deg, #fffefb, #f8f1e6);
+  border: 1px solid #dbccaf;
+  box-shadow: 0 14px 34px rgba(57, 45, 18, 0.18);
+  overflow: hidden;
+}
+
+.hero-block {
+  position: relative;
+  height: 15rem;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.08) contrast(1.05);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: auto 1rem 1rem;
+  color: #fff;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.hero-overlay h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.hero-overlay p {
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.season-pill {
+  display: inline-block;
+  margin: 0 0 0.55rem;
+  padding: 0.22rem 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(41, 31, 23, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.calendar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px dashed #d5c4a6;
+}
+
+.calendar-controls button,
+.range-actions button {
+  border: 1px solid #c9b48a;
+  background: linear-gradient(135deg, #fffefd, #f5e7ce);
+  color: #3f2f1d;
+  font-family: 'Manrope', sans-serif;
+  border-radius: 0.65rem;
+  padding: 0.45rem 0.72rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.calendar-controls button:hover,
+.range-actions button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(106, 81, 35, 0.25);
+}
+
+.month-label {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #3e2f1d;
+}
+
+.week-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.4rem;
+  padding: 0.9rem 1rem 0.45rem;
+}
+
+.week-header span {
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7a6140;
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.45rem;
+  padding: 0 1rem 1rem;
+}
+
+.day-cell {
+  position: relative;
+  border: 1px solid #e2d3b7;
+  background: #fffefb;
+  color: #3f2f1c;
+  border-radius: 0.55rem;
+  min-height: 3.25rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0.45rem;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.day-cell:hover {
+  transform: translateY(-1px);
+  border-color: #b99c63;
+  background: #fff9ed;
+}
+
+.day-number {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.adjacent-month {
+  opacity: 0.42;
+}
+
+.today {
+  border-style: dashed;
+  border-color: #6d5227;
+}
+
+.holiday-dot {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  margin-top: 0.16rem;
+  background: #ba7a24;
+}
+
+.in-range {
+  background: linear-gradient(180deg, #f8ebd4, #f1dfc0);
+  border-color: #d0ae74;
+}
+
+.start,
+.end {
+  color: #fff;
+  border-color: #7a5427;
+  background: linear-gradient(160deg, #9f6a2d, #6a441c);
+}
+
+.notes-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.notes-card {
+  background: #fffdf9;
+  border: 1px solid #ddccad;
+  box-shadow: 0 8px 22px rgba(69, 51, 21, 0.11);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.card-heading h2 {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: #372815;
+}
+
+.card-heading p {
+  margin: 0.25rem 0 0;
+  color: #5f4b30;
+  font-size: 0.9rem;
+}
+
+.range-actions {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+textarea {
+  margin-top: 0.75rem;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #ceb890;
+  padding: 0.72rem;
+  background: #fffbf4;
+  color: #3c2d1b;
+  font-family: 'Manrope', sans-serif;
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: 2px solid rgba(137, 101, 41, 0.38);
+  border-color: #9f7941;
+}
+
+textarea:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 980px) {
+  .wall-calendar {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-block {
+    height: 13.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .calendar-page {
+    padding: 0.85rem;
+  }
+
+  .calendar-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .day-cell {
+    min-height: 2.8rem;
+    padding: 0.3rem;
+  }
+
+  .day-number {
+    font-size: 0.82rem;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
